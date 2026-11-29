@@ -369,8 +369,8 @@ in
     description = "Pi Web";
     proxy = true;
     dir = "pi-web";
+    dynamic-user = false;
     environment = {
-      HOME = "/var/lib/pi-web";
       PI_WEB_SKIP_VERSION_CHECK = "1";
       PI_WEB_ALLOWED_HOSTS = "pi.flake.run";
       PI_WEB_NO_OPEN = "1";
@@ -385,8 +385,17 @@ in
       '';
       LoadCredential = "env:${config.age.secrets."pi-web.env".path}";
       MemoryDenyWriteExecute = false;
+      User = "pi-web";
+      Group = "pi-web";
     };
   };
+  users.users.pi-web = {
+    isSystemUser = true;
+    useDefaultShell = true;
+    group = "pi-web";
+    home = "/var/lib/pi-web";
+  };
+  users.groups.pi-web = {};
 
   networking.firewall = {
     allowedTCPPorts = [ 80 443 1935 25565 5900 5901 9090 7890 5123 8888 ];
