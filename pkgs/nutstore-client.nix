@@ -15,10 +15,10 @@
 }:
 
 let
-  version = "6.4.1";
+  version = "6.4.3";
   src = fetchzip {
-    url = "https://pkg-cdn.jianguoyun.com/static/exe/ex/${version}/nutstore_client-${version}-linux-x86_64-public.tar.gz";
-    sha256 = "sha256-SzBqjhvV30kB1gwmcdv58PXmydHgbkSZ4ewCzEvPhkY=";
+    url = "https://pkg-cdn.jianguoyun.com/static/exe/st/${version}/nutstore_client-${version}-linux-x86_64-public.tar.gz";
+    sha256 = "sha256-jDKzEEoY3nJ0oPybdx8HO1Z7x/eh60KjwlljO2pOYIs=";
     stripRoot = false;
   };
   native-libs = stdenv.mkDerivation {

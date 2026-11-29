@@ -21,6 +21,11 @@ buildPythonPackage rec {
   ] ++ twisted.optional-dependencies.tls;
   buildInputs = [ cython ];
   patches = [ ./deps.patch ];
+  postPatch = ''
+    substituteInPlace pyspades/vxl.pyx --replace-fail \
+      'a = (((color & 0xFF000000) >> 24) / 128.0) * 255' \
+      'a = <int>((((color & 0xFF000000) >> 24) / 128.0) * 255)'
+  '';
   doCheck = false;
   pyproject = true;
   build-system = [ setuptools setuptools-scm ];
