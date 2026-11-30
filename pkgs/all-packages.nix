@@ -50,7 +50,6 @@ let inherit (self) callPackage lib qt6Packages system; in
   mautrix-telegram          = callPackage (import ./mautrix-telegram.nix) {};
   waybar                    = callPackage (import ./waybar) { inherit super; };
   pi-skills                 = lib.recurseIntoAttrs (callPackage (import ./pi-skills) {});
-  qq                        = callPackage (import ./qq.nix) { inherit super; };
   kitty                     = callPackage (import ./kitty) { inherit super; };
   dunst                     = callPackage (import ./dunst) { inherit super; };
   fish                      = callPackage (import ./fish.nix) { inherit super; };

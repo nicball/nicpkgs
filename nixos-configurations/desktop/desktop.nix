@@ -142,7 +142,7 @@
     # Social
     telegram-desktop
     element-desktop
-    qq
+    (qq.override { commandLineArgs = "--disable-seccomp-filter-sandbox"; })
 
     # Multimedia
     mpv obs-studio # tigervnc
