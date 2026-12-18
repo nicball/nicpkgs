@@ -56,9 +56,7 @@
     [
       # dev
       man-pages man-pages-posix
-      gcc gdb jdk gnumake racket
-      git-crypt
-      pi-coding-agent
+      gcc gdb jdk gnumake
       kakoune
       podman-compose
       # (agda.withPackages (p: [ p.standard-library ]))

@@ -25,6 +25,48 @@
         },
         "version": "3cc3362101900ff41504db3e780dd1625634cf94"
     },
+    "cosmobot": {
+        "cargoLock": null,
+        "date": "2026-12-17",
+        "extract": null,
+        "name": "cosmobot",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ksqsf",
+            "repo": "cosmobot",
+            "rev": "e822e00871f467e6b5981a2e474b3d4833168aec",
+            "sha256": "sha256-NcH2JG3xlVD3kGA2aHTDMP4p4wyGpGBxzjHY0eludoI=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "e822e00871f467e6b5981a2e474b3d4833168aec"
+    },
+    "katip-effectful": {
+        "cargoLock": null,
+        "date": "2025-10-21",
+        "extract": null,
+        "name": "katip-effectful",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "eldritch-cookie",
+            "repo": "katip-effectful",
+            "rev": "180e82449c63b7788054dc3845b930996d35e052",
+            "sha256": "sha256-gBxZcbJlTku6tic5i4Fga8tffOaQca96YaOZ7fEaxqc=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "180e82449c63b7788054dc3845b930996d35e052"
+    },
     "kindle-tool": {
         "cargoLock": null,
         "date": null,
@@ -81,12 +123,12 @@
             "name": null,
             "owner": "mautrix",
             "repo": "telegram",
-            "rev": "v0.2611.0",
-            "sha256": "sha256-z3jfjQyh47scBjHNThLn5DluSSS4fT21NAibWyD5Iqc=",
+            "rev": "v0.2612.0",
+            "sha256": "sha256-sFx20KfkkdqBo2zVXr0Mpv/7d/xTjUeAFcGHsdvdY9M=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.2611.0"
+        "version": "v0.2612.0"
     },
     "mdbook-epub": {
         "cargoLock": {
@@ -143,11 +185,11 @@
         "passthru": null,
         "pinned": false,
         "src": {
-            "sha256": "sha256-Ot6qDaypy2v/ePTnVj7UqS1NyJEa0U6GQ9YP6YhtPXk=",
+            "sha256": "sha256-GniebScIBZn/NEFwAH5n0j3m5+krypi9KQuGnTJTifs=",
             "type": "tarball",
-            "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz"
+            "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz"
         },
-        "version": "3.14"
+        "version": "3.15"
     },
     "pandoc-static-arm64": {
         "cargoLock": null,
@@ -157,53 +199,11 @@
         "passthru": null,
         "pinned": false,
         "src": {
-            "sha256": "sha256-0oq7R91HpYvqEC2ilfZyEXFvek1hU2cuQ9IMEmT3Yis=",
+            "sha256": "sha256-nTKkTaw1V9kdqWYMaxpD62y4KM1IigbF0kdFF74uzMg=",
             "type": "tarball",
-            "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-arm64.tar.gz"
+            "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz"
         },
-        "version": "3.14"
-    },
-    "pi-coding-agent": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "pi-coding-agent",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "earendil-works",
-            "repo": "pi",
-            "rev": "v1.6.0",
-            "sha256": "sha256-UVQnOMYikjxi7JREcxPZh/Uamy0l4rBvhawHR/MZZgo=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "v1.6.0"
-    },
-    "pi-web": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "pi-web",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "agegr",
-            "repo": "pi-web",
-            "rev": "v0.18.0",
-            "sha256": "sha256-Dl8cgjULhdc5dNeIxexOe7oMaxIZqF0Kv0JGa9AFt7A=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "v0.18.0"
+        "version": "3.15"
     },
     "piqueserver": {
         "cargoLock": null,
@@ -306,7 +306,7 @@
     },
     "rust-reference": {
         "cargoLock": null,
-        "date": "2026-11-25",
+        "date": "2026-12-15",
         "extract": null,
         "name": "rust-reference",
         "passthru": null,
@@ -318,16 +318,16 @@
             "name": null,
             "owner": "rust-lang",
             "repo": "reference",
-            "rev": "b122dbbf524f95f75fd2cc2966fe26bd37aa8b04",
-            "sha256": "sha256-zVhCLYSodd6wubb2n1J6qV9lk+YJZ20MDPjvZ4mjZmc=",
+            "rev": "e88e83147c199adbf35ebf3619278fb20d310037",
+            "sha256": "sha256-HYrFn0V6nVwIdua8qmwgfba7y84mPtMxy5JGWybaVvA=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "b122dbbf524f95f75fd2cc2966fe26bd37aa8b04"
+        "version": "e88e83147c199adbf35ebf3619278fb20d310037"
     },
     "rust-rfcs": {
         "cargoLock": null,
-        "date": "2026-11-14",
+        "date": "2026-12-10",
         "extract": null,
         "name": "rust-rfcs",
         "passthru": null,
@@ -339,12 +339,12 @@
             "name": null,
             "owner": "rust-lang",
             "repo": "rfcs",
-            "rev": "f43d5789b838fb0d80962e3d4b45fb9ddfcc9a07",
-            "sha256": "sha256-EnThLlyrEuNiPrRY+niOoyFWXNCENt3qiQb5F9HWr+U=",
+            "rev": "21abb49e2d1942abb598e0d0182a8683e1098193",
+            "sha256": "sha256-wHvXGYsIF+UVgI1u6Y4dAq0kgN9hgizBUHt/OyV7UcA=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "f43d5789b838fb0d80962e3d4b45fb9ddfcc9a07"
+        "version": "21abb49e2d1942abb598e0d0182a8683e1098193"
     },
     "torrent-file-editor": {
         "cargoLock": null,
@@ -381,12 +381,12 @@
             "name": null,
             "owner": "dutchcoders",
             "repo": "transfer.sh",
-            "rev": "v1.6.1",
-            "sha256": "sha256-V8E6RwzxKB6KeGPer5074e7y6XHn3ZD24PQMwTxw5lQ=",
+            "rev": "v1.7.0",
+            "sha256": "sha256-ktvmzIww9qHVnM85EDN/Z8x6zUzA/yfqI4u63y2rToc=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.6.1"
+        "version": "v1.7.0"
     },
     "ufs-utils": {
         "cargoLock": null,
@@ -402,12 +402,12 @@
             "name": null,
             "owner": "westerndigitalcorporation",
             "repo": "ufs-utils",
-            "rev": "v8.14.12",
-            "sha256": "sha256-XdgybgU4B1hvgDyGjygZxSe8CTUBU8cHjcnKPVdrSYE=",
+            "rev": "v8.14.13",
+            "sha256": "sha256-oH/1dg9jdqK1kQmNEKJqXEhaYUpwaQzCKUBs+eOQKkg=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v8.14.12"
+        "version": "v8.14.13"
     },
     "wayland-book": {
         "cargoLock": null,

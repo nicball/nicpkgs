@@ -24,6 +24,30 @@
     };
     date = "2026-07-17";
   };
+  cosmobot = {
+    pname = "cosmobot";
+    version = "e822e00871f467e6b5981a2e474b3d4833168aec";
+    src = fetchFromGitHub {
+      owner = "ksqsf";
+      repo = "cosmobot";
+      rev = "e822e00871f467e6b5981a2e474b3d4833168aec";
+      fetchSubmodules = false;
+      sha256 = "sha256-NcH2JG3xlVD3kGA2aHTDMP4p4wyGpGBxzjHY0eludoI=";
+    };
+    date = "2026-12-17";
+  };
+  katip-effectful = {
+    pname = "katip-effectful";
+    version = "180e82449c63b7788054dc3845b930996d35e052";
+    src = fetchFromGitHub {
+      owner = "eldritch-cookie";
+      repo = "katip-effectful";
+      rev = "180e82449c63b7788054dc3845b930996d35e052";
+      fetchSubmodules = false;
+      sha256 = "sha256-gBxZcbJlTku6tic5i4Fga8tffOaQca96YaOZ7fEaxqc=";
+    };
+    date = "2025-10-21";
+  };
   kindle-tool = {
     pname = "kindle-tool";
     version = "v1.6.6";
@@ -48,13 +72,13 @@
   };
   mautrix-telegram = {
     pname = "mautrix-telegram";
-    version = "v0.2611.0";
+    version = "v0.2612.0";
     src = fetchFromGitHub {
       owner = "mautrix";
       repo = "telegram";
-      rev = "v0.2611.0";
+      rev = "v0.2612.0";
       fetchSubmodules = false;
-      sha256 = "sha256-z3jfjQyh47scBjHNThLn5DluSSS4fT21NAibWyD5Iqc=";
+      sha256 = "sha256-sFx20KfkkdqBo2zVXr0Mpv/7d/xTjUeAFcGHsdvdY9M=";
     };
   };
   mdbook-epub = {
@@ -87,40 +111,18 @@
   };
   pandoc-static-amd64 = {
     pname = "pandoc-static-amd64";
-    version = "3.14";
+    version = "3.15";
     src = fetchTarball {
-      url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz";
-      sha256 = "sha256-Ot6qDaypy2v/ePTnVj7UqS1NyJEa0U6GQ9YP6YhtPXk=";
+      url = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz";
+      sha256 = "sha256-GniebScIBZn/NEFwAH5n0j3m5+krypi9KQuGnTJTifs=";
     };
   };
   pandoc-static-arm64 = {
     pname = "pandoc-static-arm64";
-    version = "3.14";
+    version = "3.15";
     src = fetchTarball {
-      url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-arm64.tar.gz";
-      sha256 = "sha256-0oq7R91HpYvqEC2ilfZyEXFvek1hU2cuQ9IMEmT3Yis=";
-    };
-  };
-  pi-coding-agent = {
-    pname = "pi-coding-agent";
-    version = "v1.6.0";
-    src = fetchFromGitHub {
-      owner = "earendil-works";
-      repo = "pi";
-      rev = "v1.6.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-UVQnOMYikjxi7JREcxPZh/Uamy0l4rBvhawHR/MZZgo=";
-    };
-  };
-  pi-web = {
-    pname = "pi-web";
-    version = "v0.18.0";
-    src = fetchFromGitHub {
-      owner = "agegr";
-      repo = "pi-web";
-      rev = "v0.18.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-Dl8cgjULhdc5dNeIxexOe7oMaxIZqF0Kv0JGa9AFt7A=";
+      url = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz";
+      sha256 = "sha256-nTKkTaw1V9kdqWYMaxpD62y4KM1IigbF0kdFF74uzMg=";
     };
   };
   piqueserver = {
@@ -180,27 +182,27 @@
   };
   rust-reference = {
     pname = "rust-reference";
-    version = "b122dbbf524f95f75fd2cc2966fe26bd37aa8b04";
+    version = "e88e83147c199adbf35ebf3619278fb20d310037";
     src = fetchFromGitHub {
       owner = "rust-lang";
       repo = "reference";
-      rev = "b122dbbf524f95f75fd2cc2966fe26bd37aa8b04";
+      rev = "e88e83147c199adbf35ebf3619278fb20d310037";
       fetchSubmodules = false;
-      sha256 = "sha256-zVhCLYSodd6wubb2n1J6qV9lk+YJZ20MDPjvZ4mjZmc=";
+      sha256 = "sha256-HYrFn0V6nVwIdua8qmwgfba7y84mPtMxy5JGWybaVvA=";
     };
-    date = "2026-11-25";
+    date = "2026-12-15";
   };
   rust-rfcs = {
     pname = "rust-rfcs";
-    version = "f43d5789b838fb0d80962e3d4b45fb9ddfcc9a07";
+    version = "21abb49e2d1942abb598e0d0182a8683e1098193";
     src = fetchFromGitHub {
       owner = "rust-lang";
       repo = "rfcs";
-      rev = "f43d5789b838fb0d80962e3d4b45fb9ddfcc9a07";
+      rev = "21abb49e2d1942abb598e0d0182a8683e1098193";
       fetchSubmodules = false;
-      sha256 = "sha256-EnThLlyrEuNiPrRY+niOoyFWXNCENt3qiQb5F9HWr+U=";
+      sha256 = "sha256-wHvXGYsIF+UVgI1u6Y4dAq0kgN9hgizBUHt/OyV7UcA=";
     };
-    date = "2026-11-14";
+    date = "2026-12-10";
   };
   torrent-file-editor = {
     pname = "torrent-file-editor";
@@ -215,24 +217,24 @@
   };
   transfersh = {
     pname = "transfersh";
-    version = "v1.6.1";
+    version = "v1.7.0";
     src = fetchFromGitHub {
       owner = "dutchcoders";
       repo = "transfer.sh";
-      rev = "v1.6.1";
+      rev = "v1.7.0";
       fetchSubmodules = false;
-      sha256 = "sha256-V8E6RwzxKB6KeGPer5074e7y6XHn3ZD24PQMwTxw5lQ=";
+      sha256 = "sha256-ktvmzIww9qHVnM85EDN/Z8x6zUzA/yfqI4u63y2rToc=";
     };
   };
   ufs-utils = {
     pname = "ufs-utils";
-    version = "v8.14.12";
+    version = "v8.14.13";
     src = fetchFromGitHub {
       owner = "westerndigitalcorporation";
       repo = "ufs-utils";
-      rev = "v8.14.12";
+      rev = "v8.14.13";
       fetchSubmodules = false;
-      sha256 = "sha256-XdgybgU4B1hvgDyGjygZxSe8CTUBU8cHjcnKPVdrSYE=";
+      sha256 = "sha256-oH/1dg9jdqK1kQmNEKJqXEhaYUpwaQzCKUBs+eOQKkg=";
     };
   };
   wayland-book = {

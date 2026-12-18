@@ -80,10 +80,10 @@ fetch.github = "sdiehl/wiwinwlh"
 src.github = "mautrix/telegram"
 fetch.github = "mautrix/telegram"
 
-[pi-web]
-src.github = "agegr/pi-web"
-fetch.github = "agegr/pi-web"
+[cosmobot]
+src.git = "https://github.com/ksqsf/cosmobot"
+fetch.github = "ksqsf/cosmobot"
 
-[pi-coding-agent]
-src.github = "earendil-works/pi"
-fetch.github = "earendil-works/pi"
+[katip-effectful]
+src.git = "https://github.com/eldritch-cookie/katip-effectful"
+fetch.github = "eldritch-cookie/katip-effectful"

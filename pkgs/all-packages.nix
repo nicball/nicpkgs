@@ -43,19 +43,17 @@ let inherit (self) callPackage lib qt6Packages system; in
   hexcore-link              = callPackage (import ./hexcore-link.nix) {};
   nutstore-client           = callPackage (import ./nutstore-client.nix) {};
   nutstore-nautilus         = callPackage (import ./nutstore-nautilus.nix) {};
-  zen-browser               = callPackage (import ./zen-browser) {};
   uudeck                    = callPackage (import ./uudeck.nix) {};
   torrent-file-editor       = qt6Packages.callPackage (import ./torrent-file-editor.nix) {};
   obinskit                  = callPackage (import ./obinskit.nix) {};
   mautrix-telegram          = callPackage (import ./mautrix-telegram.nix) {};
   waybar                    = callPackage (import ./waybar) { inherit super; };
-  pi-skills                 = lib.recurseIntoAttrs (callPackage (import ./pi-skills) {});
   kitty                     = callPackage (import ./kitty) { inherit super; };
   dunst                     = callPackage (import ./dunst) { inherit super; };
   fish                      = callPackage (import ./fish.nix) { inherit super; };
   kakoune                   = callPackage (import ./kakoune) { inherit super; };
   rofi                      = callPackage (import ./rofi) { inherit super; };
-  pi-web                    = callPackage (import ./pi-web) {};
-  pi-coding-agent           = callPackage (import ./pi-coding-agent.nix) {};
   instaepub                 = <nicpkgs>.inputs.instaepub.packages.${self.stdenv.hostPlatform.system}.instaepub;
+  cosmobot                  = callPackage (import ./cosmobot.nix) {};
+  cosmobot-bundle           = callPackage (import ./cosmobot-bundle) {};
 }
