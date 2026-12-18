@@ -45,11 +45,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795933596,
-        "narHash": "sha256-NWMqZfkHO6epP7sJ4Dh5/BfmW7M6shYtDBraWxFzmKw=",
+        "lastModified": 1796257467,
+        "narHash": "sha256-ewUEUpeEPvdB8Ha+EZr5EV4Vnpqse1gPC1FeFKX+QGY=",
         "owner": "nicball",
         "repo": "instaepub",
-        "rev": "527f1faccfa6bfbb9b303c306226729afbeee367",
+        "rev": "f35057ec3abb8c01d6cf8068d6f9ac401fdd1dc1",
         "type": "github"
       },
       "original": {

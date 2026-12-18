@@ -381,7 +381,8 @@ in
     serviceConfig = {
       ExecStart = pkgs.writeShellScript "pi-web.sh" ''
         export $(xargs < $CREDENTIALS_DIRECTORY/env)
-        exec ${pkgs.pi-web}/bin/pi-web
+        export PATH="${pkgs.nodejs}/bin:$PATH"
+        exec npx @agegr/pi-web@latest
       '';
       LoadCredential = "env:${config.age.secrets."pi-web.env".path}";
       MemoryDenyWriteExecute = false;
@@ -397,8 +398,19 @@ in
   };
   users.groups.pi-web = {};
 
+  age.secrets.frp-ssh.file = ./secrets/frp-ssh.yaml.age;
+  systemd.services.frp-ssh = make-service {
+    description = "SSH Tunnel";
+    dir = "frp-ssh";
+    after = [ "network.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.frp}/bin/frpc -c \${CREDENTIALS_DIRECTORY}/config.yaml";
+      LoadCredential = "config.yaml:${config.age.secrets.frp-ssh.path}";
+    };
+  };
+
   networking.firewall = {
-    allowedTCPPorts = [ 80 443 1935 25565 5900 5901 9090 7890 5123 8888 ];
+    allowedTCPPorts = [ 80 443 1935 25565 9090 7890 8888 5900 ];
     allowedUDPPorts = [ 5123 ];
     allowedUDPPortRanges = [ { from = 6881; to = 6999; } ];
     allowedTCPPortRanges = [ { from = 6881; to = 6999; } ];

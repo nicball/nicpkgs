@@ -7,7 +7,7 @@
 
   nic.window-managers = {
     enable = true;
-    hyprland.enable = true;
+    sway.enable = true;
     # scaling = {
     #   enable = true;
     #   factor = 1.5;
@@ -18,6 +18,9 @@
   };
   programs.waybar.enable = true;
   nic.greetd.enable = true;
+
+  # For 32bit games (battlenet)
+  hardware.graphics.enable32Bit = true;
 
   # Streaming
   # services.sunshine = {
