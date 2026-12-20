@@ -16,4 +16,5 @@ in
   "nuc/secrets/bitmagnet.yaml.age".publicKeys = me ++ nuc;
   "nuc/secrets/pi-web.env.age".publicKeys = me ++ nuc;
   "nuc/secrets/frp-ssh.yaml.age".publicKeys = me ++ nuc;
+  "nuc/secrets/transfersh.env.age".publicKeys = me ++ nuc;
 }

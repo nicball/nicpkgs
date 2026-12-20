@@ -99,31 +99,6 @@ in
   };
   nixpkgs.config.permittedInsecurePackages = [ "olm-3.2.16" ];
 
-  # systemd.user.services.matrix-qq = {
-  #   Unit = {
-  #     Description = "Mautrix Telegram Bridge";
-  #     After = [ "synapse.service" "qsign.service" ];
-  #     PartOf = [ "synapse.service" ];
-  #     Requires = [ "synapse.service" "qsign.service" ];
-  #   };
-  #   serviceConfig = {
-  #     ExecStart = "${pkgs.matrix-qq}/bin/matrix-qq";
-  #     WorkingDirectory = "${config.home.homeDirectory + "/matrix-qq"}";
-  #   };
-  #   Install.WantedBy = [ "default.target" ];
-  # };
-
-  # systemd.user.services.qsign = {
-  #   Unit = {
-  #     Description = "QQ signing server";
-  #     PartOf = [ "matrix-qq.service" ];
-  #   };
-  #   serviceConfig = {
-  #     ExecStart = "${pkgs.jre}/bin/java -jar ./unidbg-fetch-qsign-1.2.1-all.jar --basePath=./txlib/8.9.63";
-  #     WorkingDirectory = config.home.homeDirectory + "/qsign";
-  #   };
-  # };
-
   systemd.services.synapse = make-service {
     description = "Synapse Matrix Home Server";
     dir = "synapse";
@@ -135,24 +110,6 @@ in
         "${pkgs.matrix-synapse}/bin/synapse_homeserver -c homeserver.yaml";
     };
   };
-
-  # systemd.user.services.minecraft = {
-  #   description = "Minecraft Server";
-  #   serviceConfig = {
-  #     Type = "oneshot";
-  #     WorkingDirectory = "${config.home.homeDirectory + "/mc"}";
-  #     ExecStart = "${pkgs.tmux}/bin/tmux new -s minecraft -d '${pkgs.jre_headless}/bin/java -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=7890 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=7890 -Xmx3072M -jar ./fabric*.jar nogui'";
-  #     ExecStop = "${pkgs.tmux}/bin/tmux kill-session -t minecraft";
-  #     RemainAfterExit = true;
-  #   };
-  #   Install.WantedBy = [ "default.target" ];
-  # };
-
-  # systemd.user.services.frpc = {
-  #   description = "Fast Reverse Proxy Client";
-  #   Service.ExecStart = "${pkgs.frp}/bin/frpc -c ${./private/frpc.ini}";
-  #   Install.WantedBy = [ "default.target" ];
-  # };
 
   age.secrets.cloudflared.file = ./secrets/cloudflared.age;
   systemd.services.cloudflared = make-service {
@@ -201,21 +158,6 @@ in
     group = "caddy";
   };
   users.groups.caddy = {};
-
-  # systemd.user.services.transfersh = {
-  #   description = "Easy and fast file sharing from the command-line";
-  #   serviceConfig = {
-  #     ExecStart = "${pkg.tranfersh}/bin/transfer.sh";
-  #     Environment = [
-  #       "LISTENER=:8081"
-  #       "TEMP_PATH=/tmp/"
-  #       "PROVIDER=local"
-  #       "BASEDIR=${config.home.homeDirectory + "/transfersh"}"
-  #       "LOG=${config.home.homeDirectory + "/transfersh/.log"}"
-  #     ];
-  #   };
-  #   Install.WantedBy = [ "default.target" ];
-  # };
 
   age.secrets.cloudflare-ddns = {
     file = ./secrets/cloudflare-ddns.age;
@@ -406,6 +348,26 @@ in
     serviceConfig = {
       ExecStart = "${pkgs.frp}/bin/frpc -c \${CREDENTIALS_DIRECTORY}/config.yaml";
       LoadCredential = "config.yaml:${config.age.secrets.frp-ssh.path}";
+    };
+  };
+
+  age.secrets."transfersh.env".file = ./secrets/transfersh.env.age;
+  systemd.services.transfersh = make-service {
+    description = "Easy and fast file sharing from the command-line";
+    dir = "transfersh";
+    after = [ "network.target" ];
+    environment = {
+      LISTENER = ":8081";
+      PROVIDER = "s3";
+      S3_REGION = "auto";
+      S3_PATH_STYLE = "true";
+    };
+    serviceConfig = {
+      ExecStart = pkgs.writeShellScript "transfersh.sh" ''
+        export $(xargs < $CREDENTIALS_DIRECTORY/env)
+        exec ${pkgs.transfersh}/bin/transfer.sh
+      '';
+      LoadCredential = "env:${config.age.secrets."transfersh.env".path}";
     };
   };
 

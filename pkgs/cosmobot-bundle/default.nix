@@ -30,18 +30,13 @@ let
     EOF
 
     ln -s ${service-config "cosmobot" "cosmobot serve --config cosmobot.toml" [ "pantalaimon" "opencode-proxy" ]} $out/cosmobot
-    ln -s ${service-config "pantalaimon" "${pantalaimon-with-dbus} -c pantalaimon.conf" [ "dbus" ]} $out/pantalaimon
+    ln -s ${service-config "pantalaimon" "pantalaimon -c pantalaimon.conf" [ "dbus" ]} $out/pantalaimon
     ln -s ${service-config "opencode-proxy" "opencode-proxy" []} $out/opencode-proxy
     ln -s ${service-config "dbus" "${dbus}/bin/dbus-daemon --session --nofork --nopidfile --address=unix:path=/data/dbus" []} $out/dbus
   '';
 
   opencode-proxy = writeShellScriptBin "opencode-proxy" ''
     exec ${nodejs}/bin/node ${./opencode-proxy.mjs}
-  '';
-
-  pantalaimon-with-dbus = writeShellScript "pantalaimon-with-dbus" ''
-    export DBUS_SESSION_BUS_ADDRESS=unix:path=/data/dbus
-    exec pantalaimon "$@"
   '';
 
 in
@@ -54,6 +49,7 @@ cosmobot.overrideFHS (prev: {
     # DON'T put dbus here. it writes unusable session config to /etc.
   ];
   extraBwrapArgs = prev.extraBwrapArgs ++ [
-    "--symlink /.host-etc/dbus-1 /etc/dbus-1"
+    "--setenv DBUS_SESSION_BUS_ADDRESS unix:path=/data/dbus"
+    "--symlink /.host-etc/dbus-1/session.conf /etc/dbus-1/session.conf"
   ];
 })
