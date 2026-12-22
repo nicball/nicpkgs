@@ -56,4 +56,5 @@ let inherit (self) callPackage lib qt6Packages system; in
   instaepub                 = <nicpkgs>.inputs.instaepub.packages.${self.stdenv.hostPlatform.system}.instaepub;
   cosmobot                  = callPackage (import ./cosmobot.nix) {};
   cosmobot-bundle           = callPackage (import ./cosmobot-bundle) {};
+  make-jail                 = callPackage (import ./make-jail.nix) {};
 }

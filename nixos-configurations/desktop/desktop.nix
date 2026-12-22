@@ -142,7 +142,17 @@
     # Social
     telegram-desktop
     element-desktop
-    (qq.override { commandLineArgs = "--disable-seccomp-filter-sandbox"; })
+    (let qq = pkgs.qq.override { commandLineArgs = "--disable-seccomp-filter-sandbox"; }; in make-jail {
+      name = "qq";
+      runScript = "qq";
+      targetPkgs = p: with p; [ qq ];
+      jail = "$HOME/.qq";
+      extraInstallCommands = ''
+        mkdir $out/share
+        ln -s ${qq}/share/icons $out/share/icons
+        ln -s ${qq}/share/applications $out/share/applications
+      '';
+    })
 
     # Multimedia
     mpv obs-studio # tigervnc

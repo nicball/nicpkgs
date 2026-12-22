@@ -289,22 +289,22 @@ in
     exec ${lib.getExe config.services.miniflux.package}
   '');
 
-  age.secrets."bitmagnet.yaml".file = ./secrets/bitmagnet.yaml.age;
-  services.bitmagnet = {
-    enable = true;
-    settings = {
-      processor.concurrency = 4;
-      log.level = "critical";
-      http_server.local_address = ":8888";
-      dht_server.port = 6799;
-    };
-    openFirewall = true;
-  };
-  systemd.services.bitmagnet.environment = config.networking.proxy.envVars // {
-    EXTRA_CONFIG_FILES = "%d/config.yaml";
-  };
-  systemd.services.bitmagnet.serviceConfig.LoadCredential =
-    "config.yaml:${config.age.secrets."bitmagnet.yaml".path}";
+  # age.secrets."bitmagnet.yaml".file = ./secrets/bitmagnet.yaml.age;
+  # services.bitmagnet = {
+  #   enable = true;
+  #   settings = {
+  #     processor.concurrency = 4;
+  #     log.level = "critical";
+  #     http_server.local_address = ":8888";
+  #     dht_server.port = 6799;
+  #   };
+  #   openFirewall = true;
+  # };
+  # systemd.services.bitmagnet.environment = config.networking.proxy.envVars // {
+  #   EXTRA_CONFIG_FILES = "%d/config.yaml";
+  # };
+  # systemd.services.bitmagnet.serviceConfig.LoadCredential =
+  #   "config.yaml:${config.age.secrets."bitmagnet.yaml".path}";
 
   age.secrets."pi-web.env".file = ./secrets/pi-web.env.age;
   systemd.services.pi-web = make-service {
