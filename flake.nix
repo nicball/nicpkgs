@@ -83,14 +83,14 @@
           push-to-cachix =
             let
               good-pkgs = filter-good-pkgs system ps;
-              nameList = lib.concatMapStringsSep " " lib.escapeShellArg (get-paths-recursive good-pkgs);
+              name-list = lib.concatMapStringsSep " " lib.escapeShellArg (get-paths-recursive good-pkgs);
             in
             pkgs.writeShellApplication {
               name = "push-to-cachix";
               runtimeInputs = with pkgs; [ jq nix ];
               text = ''
                 cachix=''${1:?"Please tell me which cachix to push to."}
-                for name in ${nameList}; do
+                for name in ${name-list}; do
                   outputs=$(nix eval --json .#"$name".outputs 2>/dev/null | jq -r '.[]')
                   for out in $outputs; do
                     echo -n "Checking $name^$out... "

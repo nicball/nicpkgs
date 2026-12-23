@@ -144,10 +144,8 @@
     element-desktop
     (let qq = pkgs.qq.override { commandLineArgs = "--disable-seccomp-filter-sandbox"; }; in make-jail {
       name = "qq";
-      runScript = "qq";
-      targetPkgs = p: with p; [ qq ];
-      jail = "$HOME/.qq";
-      extraInstallCommands = ''
+      command = "${qq}/bin/qq";
+      extra-install-commands = ''
         mkdir $out/share
         ln -s ${qq}/share/icons $out/share/icons
         ln -s ${qq}/share/applications $out/share/applications
