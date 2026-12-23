@@ -17,7 +17,7 @@ let
     else
       let
         method = if spec.readonly or false then "--ro-bind" else "--bind";
-        suffix = if spec.allowFail or false then "-try" else "";
+        suffix = if spec.allow-fail or false then "-try" else "";
       in
       ''${method}${suffix} "${spec.path}" "${spec.path}"'';
 
@@ -92,7 +92,7 @@ let
     [[ ! -d "${jail}" ]] && mkdir -p "${jail}"
 
     for i in /run/current-system/sw /bin /usr/bin; do
-      ro_mounts+=(--ro-bind "$i" "$i")
+      ro_mounts+=(--ro-bind-try "$i" "$i")
     done
 
     # propagate /etc from the actual host if nested
@@ -138,8 +138,13 @@ let
       ro_mounts+=(--ro-bind-try "$XAUTHORITY" "$XAUTHORITY")
     fi
 
+    XDG_CONFIG_HOME="''${XDG_CONFIG_HOME:-$HOME/.config}"
+
     cmd=(
       ${bubblewrap}/bin/bwrap
+      --unshare-all --share-net
+      --bind "${jail}" "$HOME"
+      --chdir "$HOME"
       --dev-bind /dev /dev
       --proc /proc
       --die-with-parent
@@ -149,16 +154,14 @@ let
       "''${ro_mounts[@]}"
       "''${symlinks[@]}"
       "''${x11_args[@]}"
-      --unshare-all --share-net
-      --bind "${jail}" "$HOME"
-      --chdir "$HOME"
       ${lib.concatMapStringsSep "\n  " bind-path passthru-paths}
       ${lib.concatMapStringsSep "\n  " (s: ''--ro-bind-try /run/user/$UID/"${s}" /run/user/$UID/"${s}"'') user-sockets}
       --ro-bind ${linyaps-file} /.linyaps
       --ro-bind-try /run/dbus/system_bus_socket /run/dbus/system_bus_socket
       --ro-bind-try /etc/dbus-1 /etc/dbus-1
-      --dev-bind-try /dev/dri /dev/dri
       --ro-bind-try /run/opengl-driver /run/opengl-driver
+      --ro-bind /sys /sys
+      --ro-bind-try "$XDG_CONFIG_HOME/mimeapps.list" "$XDG_CONFIG_HOME/mimeapps.list"
       --tmpfs /dev/shm
       --
       ${command}
