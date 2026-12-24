@@ -6,6 +6,7 @@
 , passthru-paths ? []
 , jail ? "$HOME/.jail/${name}"
 , extra-install-commands ? ""
+, extra-bwrap-args ? []
 , meta ? {}
 }:
 
@@ -109,7 +110,7 @@ let
       fi
     done
 
-    declare -a x11_args
+    x11_args=()
     x11_args+=(--tmpfs /tmp/.X11-unix)
 
     # Try to guess X socket path. This doesn't cover _everything_, but it covers some things.
@@ -138,14 +139,12 @@ let
       ro_mounts+=(--ro-bind-try "$XAUTHORITY" "$XAUTHORITY")
     fi
 
-    XDG_CONFIG_HOME="''${XDG_CONFIG_HOME:-$HOME/.config}"
-
     cmd=(
       ${bubblewrap}/bin/bwrap
       --unshare-all --share-net
       --bind "${jail}" "$HOME"
       --chdir "$HOME"
-      --dev-bind /dev /dev
+      --dev /dev
       --proc /proc
       --die-with-parent
       --bind /nix /nix
@@ -161,10 +160,11 @@ let
       --ro-bind-try /etc/dbus-1 /etc/dbus-1
       --ro-bind-try /run/opengl-driver /run/opengl-driver
       --ro-bind /sys /sys
-      --ro-bind-try "$XDG_CONFIG_HOME/mimeapps.list" "$XDG_CONFIG_HOME/mimeapps.list"
+      --dev-bind-try /dev/dri /dev/dri
       --tmpfs /dev/shm
+      ${lib.concatStringsSep "\n  " extra-bwrap-args}
       --
-      ${command}
+      ${command} "$@"
     )
     exec "''${cmd[@]}"
   '';

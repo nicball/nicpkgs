@@ -164,6 +164,13 @@
     uudeck prismlauncher umu-launcher # lutris gamescope openttd minecraft fabric-installer
   ];
 
+  xdg.mime.defaultApplications = {
+    "x-scheme-handler/http"  = "firefox.desktop";
+    "x-scheme-handler/https" = "firefox.desktop";
+    "text/html"              = "firefox.desktop";
+    "application/xhtml+xml"  = "firefox.desktop";
+  };
+
   nixpkgs.config.permittedInsecurePackages = [
     "electron-39.8.10"
   ];
