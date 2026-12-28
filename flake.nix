@@ -4,35 +4,13 @@
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
     nixpkgs.url = "github:NixOS/nixpkgs/78cc855faf4382e44b781c23bf9f456b924ef0e2";
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    instaepub = {
-      url = "github:nicball/instaepub";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = { self, nixpkgs, flake-utils, ... }@inputs:
-    let
-      import-with-brackets = path:
-        let scope = {
-          import = import-with-brackets;
-          __findFile = sp: f:
-            if f == "nicpkgs"
-              then self
-              else builtins.findFile sp f;
-        }; in scopedImport scope path;
-      overlay = import-with-brackets ./pkgs/all-packages.nix;
-    in
+    let overlay = import ./pkgs/all-packages.nix; in
     flake-utils.lib.eachDefaultSystem (system:
       let
-        pkgs = import-with-brackets nixpkgs {
+        pkgs = import nixpkgs {
           inherit system;
           overlays = [ overlay ];
           config = {
@@ -111,11 +89,25 @@
       in {
         packages = final-pkgs system pkgs;
         packagesCross = builtins.mapAttrs (arch: cpkgs: final-pkgs arch cpkgs) pkgs.pkgsCross;
-        nv-sources = pkgs.callPackage ./_sources/generated.nix {};
       }
-    ) // {
-      overlays.default = overlay;
-      nixosModules.default = import-with-brackets ./nixos-modules;
-      nixosConfigurations = import-with-brackets ./nixos-configurations;
-    };
+    ) // (let
+      import-with-flake = path:
+        let scope = {
+          import = import-with-flake;
+          __findFile = sp: f:
+            let
+              attrs = {
+                nicpkgs = self;
+                inherit nixpkgs;
+                nix-index-database = get-flake "nix-index-database";
+                agenix = get-flake "agenix";
+              };
+              get-flake = import ./get-flake.nix;
+            in attrs.${f} or (builtins.findFile sp f);
+        }; in scopedImport scope path;
+      in {
+        overlays.default = overlay;
+        nixosModules.default = import-with-flake ./nixos-modules;
+        nixosConfigurations = import-with-flake ./nixos-configurations;
+      });
 }

@@ -1,4 +1,4 @@
-name: "Check new factorio versions"
+name: "update factorio"
 on:
   workflow_dispatch:
 jobs:
@@ -7,14 +7,12 @@ jobs:
     steps:
     - uses: DeterminateSystems/nix-installer-action@main
     - uses: actions/checkout@v4
-      with:
-        token: ${{ secrets.FACTORIO_UPDATE_TOKEN }}
     - name: Update script
       run: ./pkgs/factorio-headless/update.py
     - name: Commit & Push
       run: |
         git config --global user.name "Nick Ballard"
         git config --global user.email "znhihgiasy@gmail.com"
-        if git commit -am "Automatically update factorio version."; then
+        if git commit -am "Update factorio version."; then
           git push
         fi

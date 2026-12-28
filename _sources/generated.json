@@ -1,4 +1,25 @@
 {
+    "agenix": {
+        "cargoLock": null,
+        "date": "2026-11-27",
+        "extract": null,
+        "name": "agenix",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ryantm",
+            "repo": "agenix",
+            "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+            "sha256": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28"
+    },
     "armake2": {
         "cargoLock": {
             "Cargo.lock": [
@@ -45,6 +66,69 @@
             "type": "github"
         },
         "version": "e822e00871f467e6b5981a2e474b3d4833168aec"
+    },
+    "factorio-bot": {
+        "cargoLock": null,
+        "date": "2025-07-07",
+        "extract": null,
+        "name": "factorio-bot",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "MidyMidy-Factorio",
+            "repo": "midymidy-factorio-webservice",
+            "rev": "880ebae6c941c06454c6f3f732b723596d3c9b35",
+            "sha256": "sha256-RvLgJyFBr17uJSLlzfih4lpD5Ui/RjDpa5qwgVvMlU0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "880ebae6c941c06454c6f3f732b723596d3c9b35"
+    },
+    "fvckbot": {
+        "cargoLock": null,
+        "date": "2024-01-20",
+        "extract": null,
+        "name": "fvckbot",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "nicball",
+            "repo": "fvckbot",
+            "rev": "61022c520ed573e2906dd505fed9af4cf1eb0542",
+            "sha256": "sha256-eFyu6Lp89DkPCVv161FKHc+ZBaolEOe36roQanv99+E=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "61022c520ed573e2906dd505fed9af4cf1eb0542"
+    },
+    "instaepub": {
+        "cargoLock": null,
+        "date": "2026-12-03",
+        "extract": null,
+        "name": "instaepub",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "nicball",
+            "repo": "instaepub",
+            "rev": "f35057ec3abb8c01d6cf8068d6f9ac401fdd1dc1",
+            "sha256": "sha256-ewUEUpeEPvdB8Ha+EZr5EV4Vnpqse1gPC1FeFKX+QGY=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "f35057ec3abb8c01d6cf8068d6f9ac401fdd1dc1"
     },
     "katip-effectful": {
         "cargoLock": null,
@@ -155,6 +239,27 @@
             "type": "github"
         },
         "version": "v0.5.4"
+    },
+    "nix-index-database": {
+        "cargoLock": null,
+        "date": "2026-12-27",
+        "extract": null,
+        "name": "nix-index-database",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "nix-community",
+            "repo": "nix-index-database",
+            "rev": "ba314c10f17fbbf1c07e3138c057b65af9d373cb",
+            "sha256": "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "ba314c10f17fbbf1c07e3138c057b65af9d373cb"
     },
     "opencl-benchmark": {
         "cargoLock": null,
@@ -327,7 +432,7 @@
     },
     "rust-rfcs": {
         "cargoLock": null,
-        "date": "2026-12-10",
+        "date": "2026-12-22",
         "extract": null,
         "name": "rust-rfcs",
         "passthru": null,
@@ -339,12 +444,12 @@
             "name": null,
             "owner": "rust-lang",
             "repo": "rfcs",
-            "rev": "21abb49e2d1942abb598e0d0182a8683e1098193",
-            "sha256": "sha256-wHvXGYsIF+UVgI1u6Y4dAq0kgN9hgizBUHt/OyV7UcA=",
+            "rev": "8d5464536b47165c6ddc2d51e5667a482b5c164a",
+            "sha256": "sha256-Ww/fKVp65rPdr8uhItLatdPJB+68LcO7ZNB5WgNdeRE=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "21abb49e2d1942abb598e0d0182a8683e1098193"
+        "version": "8d5464536b47165c6ddc2d51e5667a482b5c164a"
     },
     "torrent-file-editor": {
         "cargoLock": null,

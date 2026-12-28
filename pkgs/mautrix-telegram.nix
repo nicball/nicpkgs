@@ -1,6 +1,6 @@
 { buildGoModule, olm, stdenv }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.mautrix-telegram; in
+let nv = <nv>.mautrix-telegram; in
 
 buildGoModule rec {
   inherit (nv) pname version src;

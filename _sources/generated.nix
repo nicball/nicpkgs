@@ -6,6 +6,18 @@
   dockerTools,
 }:
 {
+  agenix = {
+    pname = "agenix";
+    version = "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28";
+    src = fetchFromGitHub {
+      owner = "ryantm";
+      repo = "agenix";
+      rev = "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28";
+      fetchSubmodules = false;
+      sha256 = "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=";
+    };
+    date = "2026-11-27";
+  };
   armake2 = {
     pname = "armake2";
     version = "3cc3362101900ff41504db3e780dd1625634cf94";
@@ -35,6 +47,42 @@
       sha256 = "sha256-NcH2JG3xlVD3kGA2aHTDMP4p4wyGpGBxzjHY0eludoI=";
     };
     date = "2026-12-17";
+  };
+  factorio-bot = {
+    pname = "factorio-bot";
+    version = "880ebae6c941c06454c6f3f732b723596d3c9b35";
+    src = fetchFromGitHub {
+      owner = "MidyMidy-Factorio";
+      repo = "midymidy-factorio-webservice";
+      rev = "880ebae6c941c06454c6f3f732b723596d3c9b35";
+      fetchSubmodules = false;
+      sha256 = "sha256-RvLgJyFBr17uJSLlzfih4lpD5Ui/RjDpa5qwgVvMlU0=";
+    };
+    date = "2025-07-07";
+  };
+  fvckbot = {
+    pname = "fvckbot";
+    version = "61022c520ed573e2906dd505fed9af4cf1eb0542";
+    src = fetchFromGitHub {
+      owner = "nicball";
+      repo = "fvckbot";
+      rev = "61022c520ed573e2906dd505fed9af4cf1eb0542";
+      fetchSubmodules = false;
+      sha256 = "sha256-eFyu6Lp89DkPCVv161FKHc+ZBaolEOe36roQanv99+E=";
+    };
+    date = "2024-01-20";
+  };
+  instaepub = {
+    pname = "instaepub";
+    version = "f35057ec3abb8c01d6cf8068d6f9ac401fdd1dc1";
+    src = fetchFromGitHub {
+      owner = "nicball";
+      repo = "instaepub";
+      rev = "f35057ec3abb8c01d6cf8068d6f9ac401fdd1dc1";
+      fetchSubmodules = false;
+      sha256 = "sha256-ewUEUpeEPvdB8Ha+EZr5EV4Vnpqse1gPC1FeFKX+QGY=";
+    };
+    date = "2026-12-03";
   };
   katip-effectful = {
     pname = "katip-effectful";
@@ -97,6 +145,18 @@
         
       };
     };
+  };
+  nix-index-database = {
+    pname = "nix-index-database";
+    version = "ba314c10f17fbbf1c07e3138c057b65af9d373cb";
+    src = fetchFromGitHub {
+      owner = "nix-community";
+      repo = "nix-index-database";
+      rev = "ba314c10f17fbbf1c07e3138c057b65af9d373cb";
+      fetchSubmodules = false;
+      sha256 = "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU=";
+    };
+    date = "2026-12-27";
   };
   opencl-benchmark = {
     pname = "opencl-benchmark";
@@ -194,15 +254,15 @@
   };
   rust-rfcs = {
     pname = "rust-rfcs";
-    version = "21abb49e2d1942abb598e0d0182a8683e1098193";
+    version = "8d5464536b47165c6ddc2d51e5667a482b5c164a";
     src = fetchFromGitHub {
       owner = "rust-lang";
       repo = "rfcs";
-      rev = "21abb49e2d1942abb598e0d0182a8683e1098193";
+      rev = "8d5464536b47165c6ddc2d51e5667a482b5c164a";
       fetchSubmodules = false;
-      sha256 = "sha256-wHvXGYsIF+UVgI1u6Y4dAq0kgN9hgizBUHt/OyV7UcA=";
+      sha256 = "sha256-Ww/fKVp65rPdr8uhItLatdPJB+68LcO7ZNB5WgNdeRE=";
     };
-    date = "2026-12-10";
+    date = "2026-12-22";
   };
   torrent-file-editor = {
     pname = "torrent-file-editor";

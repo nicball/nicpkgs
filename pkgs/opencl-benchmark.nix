@@ -1,6 +1,6 @@
 { stdenv, lib, opencl-headers, opencl-clhpp, ocl-icd }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.opencl-benchmark; in
+let nv = <nv>.opencl-benchmark; in
 
 stdenv.mkDerivation rec {
   inherit (nv) pname version src;

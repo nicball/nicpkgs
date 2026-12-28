@@ -4,7 +4,7 @@
 }:
 
 let
-  nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.rescript-language-server;
+  nv = <nv>.rescript-language-server;
   inherit (nv) version src;
   analysis = stdenv.mkDerivation {
     pname = "rescript-editor-analysis";

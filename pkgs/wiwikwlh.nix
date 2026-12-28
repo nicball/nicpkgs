@@ -4,7 +4,7 @@
 , glibcLocales
 }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.wiwikwlh; in
+let nv = <nv>.wiwikwlh; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;

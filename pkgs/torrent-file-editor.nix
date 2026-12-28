@@ -1,6 +1,6 @@
 { stdenv, cmake, wrapQtAppsHook, qtbase, qttools, qt5compat }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.torrent-file-editor; in
+let nv = <nv>.torrent-file-editor; in
 
 stdenv.mkDerivation (self: {
   inherit (nv) pname version src;

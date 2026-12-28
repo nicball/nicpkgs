@@ -1,6 +1,6 @@
 { stdenv, mdbook-epub, python3, writeShellScriptBin }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.rust-rfcs; in
+let nv = <nv>.rust-rfcs; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;

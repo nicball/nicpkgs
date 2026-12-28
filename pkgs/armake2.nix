@@ -4,7 +4,7 @@
 , pkg-config
 }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.armake2; in
+let nv = <nv>.armake2; in
 
 rustPlatform.buildRustPackage rec {
   inherit (nv) pname src;

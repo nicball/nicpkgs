@@ -2,7 +2,7 @@
 , stdenv
 }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.transfersh; in
+let nv = <nv>.transfersh; in
 
 buildGoModule {
   inherit (nv) pname version src;

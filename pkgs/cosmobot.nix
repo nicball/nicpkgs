@@ -4,13 +4,13 @@ let
 
   dontCheck = haskell.lib.dontCheck;
 
-  inherit (<nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.cosmobot) src;
+  inherit (<nv>.cosmobot) src;
 
   hpkgs = haskellPackages.override {
     overrides = self: super: {
       selda-sqlite = haskell.lib.doJailbreak super.selda-sqlite;
       typed-process-effectful = dontCheck (super.typed-process-effectful.overrideAttrs { meta.broken = false; });
-      katip-effectful = dontCheck (self.callCabal2nix "katip-effectful" <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.katip-effectful.src {});
+      katip-effectful = dontCheck (self.callCabal2nix "katip-effectful" <nv>.katip-effectful.src {});
       cosmocore = dontCheck (hpkgs.callCabal2nix "cosmocore" "${src}/cosmocore" {});
       cosmobot = dontCheck ((hpkgs.callCabal2nix "cosmobot" "${src}/cosmobot" {}).overrideAttrs { prePatch = "cp ${src}/CHANGELOG.md ."; });
     };

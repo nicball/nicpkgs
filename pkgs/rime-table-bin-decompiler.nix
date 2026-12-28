@@ -1,6 +1,6 @@
 { lib, stdenv, boost188, cmake }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.rime-table-bin-decompiler; in
+let nv = <nv>.rime-table-bin-decompiler; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;

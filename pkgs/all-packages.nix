@@ -1,60 +1,67 @@
 self: super:
-let inherit (self) callPackage lib qt6Packages system; in
+let
+  inherit (self) callPackage lib qt6Packages system;
+  import-with-nv = path:
+    let scope = {
+      import = import-with-nv;
+      __findFile = sp: f:
+        if f == "nv"
+          then callPackage ../_sources/generated.nix {}
+          else builtins.findFile sp f;
+    }; in scopedImport scope path;
+  get-flake = import ../get-flake.nix;
+in
 {
   nicpkgs-scaling           = 1;
-  piqueserver               = callPackage (import ./piqueserver) {};
-  terraria-server           = callPackage (import ./terraria-server.nix) {};
-  armake2                   = callPackage (import ./armake2.nix) {};
-  mdbook-epub               = callPackage (import ./mdbook-epub.nix) {};
-  rust-reference            = callPackage (import ./rust-reference.nix) {};
-  rust-async-book           = callPackage (import ./rust-async-book.nix) {};
-  wayland-book              = callPackage (import ./wayland-book) {};
-  lilypondbot               = callPackage (import ./lilypondbot) {};
-  kindle-tool               = callPackage (import ./kindle-tool.nix) {};
-  screenshot                = callPackage (import ./screenshot) {};
-  aria2                     = callPackage (import ./aria2.nix) { inherit super; };
-  cloudflare-ddns           = callPackage (import ./cloudflare-ddns) {};
-  ufs-utils                 = callPackage (import ./ufs-utils.nix) {};
-  rime-table-bin-decompiler = callPackage (import ./rime-table-bin-decompiler.nix) {};
-  lean-doc                  = callPackage (import ./lean-doc.nix) {};
-  helix-doc                 = callPackage (import ./helix-doc) {};
-  alchitry-lab              = callPackage (import ./alchitry-lab.nix) {};
-  InsydeImageExtractor      = callPackage (import ./InsydeImageExtractor.nix) {};
-  flowerss-bot              = callPackage (import ./flowerss-bot.nix) {};
-  pandoc-static             = callPackage (import ./pandoc-static.nix) {};
-  mirai-console-loader      = callPackage (import ./mirai-console-loader.nix) {};
-  matrix-qq                 = callPackage (import ./matrix-qq.nix) {};
-  factorio-headless         = callPackage (import ./factorio-headless) {};
-  factorio-bot              =
-    let flake = builtins.getFlake "github:MidyMidy-Factorio/midymidy-factorio-webservice/880ebae6c941c06454c6f3f732b723596d3c9b35"; in
-    (flake.overlays.default self super).midymidy-factorio-webservice;
-  fvckbot                   =
-    let flake = builtins.getFlake "github:nicball/fvckbot/61022c520ed573e2906dd505fed9af4cf1eb0542"; in
-    (flake.overlays.default self super).fvckbot;
-  wiwikwlh                  = callPackage (import ./wiwikwlh.nix) {};
-  transfersh                = callPackage (import ./transfersh.nix) {};
-  rust-rfcs                 = callPackage (import ./rust-rfcs.nix) {};
-  rescript-language-server  = callPackage (import ./rescript-language-server.nix) {};
-  monaco-ttf                = callPackage (import ./monaco-ttf) {};
-  libjit                    = callPackage (import ./libjit.nix) {};
-  adaptive-cpp              = callPackage (import ./adaptive-cpp.nix) {};
-  opencl-benchmark          = callPackage (import ./opencl-benchmark.nix) {};
-  kakounePlugins            = lib.recurseIntoAttrs (callPackage (import ./kakoune-plugins) { inherit super; });
-  hexcore-link              = callPackage (import ./hexcore-link.nix) {};
-  nutstore-client           = callPackage (import ./nutstore-client.nix) {};
-  nutstore-nautilus         = callPackage (import ./nutstore-nautilus.nix) {};
-  uudeck                    = callPackage (import ./uudeck.nix) {};
-  torrent-file-editor       = qt6Packages.callPackage (import ./torrent-file-editor.nix) {};
-  obinskit                  = callPackage (import ./obinskit.nix) {};
-  mautrix-telegram          = callPackage (import ./mautrix-telegram.nix) {};
-  waybar                    = callPackage (import ./waybar) { inherit super; };
-  kitty                     = callPackage (import ./kitty) { inherit super; };
-  dunst                     = callPackage (import ./dunst) { inherit super; };
-  fish                      = callPackage (import ./fish.nix) { inherit super; };
-  kakoune                   = callPackage (import ./kakoune) { inherit super; };
-  rofi                      = callPackage (import ./rofi) { inherit super; };
-  instaepub                 = <nicpkgs>.inputs.instaepub.packages.${self.stdenv.hostPlatform.system}.instaepub;
-  cosmobot                  = callPackage (import ./cosmobot.nix) {};
-  cosmobot-bundle           = callPackage (import ./cosmobot-bundle) {};
-  make-jail                 = callPackage (import ./make-jail.nix) {};
+  piqueserver               = callPackage (import-with-nv ./piqueserver) {};
+  terraria-server           = callPackage (import-with-nv ./terraria-server.nix) {};
+  armake2                   = callPackage (import-with-nv ./armake2.nix) {};
+  mdbook-epub               = callPackage (import-with-nv ./mdbook-epub.nix) {};
+  rust-reference            = callPackage (import-with-nv ./rust-reference.nix) {};
+  rust-async-book           = callPackage (import-with-nv ./rust-async-book.nix) {};
+  wayland-book              = callPackage (import-with-nv ./wayland-book) {};
+  lilypondbot               = callPackage (import-with-nv ./lilypondbot) {};
+  kindle-tool               = callPackage (import-with-nv ./kindle-tool.nix) {};
+  screenshot                = callPackage (import-with-nv ./screenshot) {};
+  aria2                     = callPackage (import-with-nv ./aria2.nix) { inherit super; };
+  cloudflare-ddns           = callPackage (import-with-nv ./cloudflare-ddns) {};
+  ufs-utils                 = callPackage (import-with-nv ./ufs-utils.nix) {};
+  rime-table-bin-decompiler = callPackage (import-with-nv ./rime-table-bin-decompiler.nix) {};
+  lean-doc                  = callPackage (import-with-nv ./lean-doc.nix) {};
+  helix-doc                 = callPackage (import-with-nv ./helix-doc) {};
+  alchitry-lab              = callPackage (import-with-nv ./alchitry-lab.nix) {};
+  InsydeImageExtractor      = callPackage (import-with-nv ./InsydeImageExtractor.nix) {};
+  flowerss-bot              = callPackage (import-with-nv ./flowerss-bot.nix) {};
+  pandoc-static             = callPackage (import-with-nv ./pandoc-static.nix) {};
+  mirai-console-loader      = callPackage (import-with-nv ./mirai-console-loader.nix) {};
+  matrix-qq                 = callPackage (import-with-nv ./matrix-qq.nix) {};
+  factorio-headless         = callPackage (import-with-nv ./factorio-headless) {};
+  factorio-bot              = ((get-flake "factorio-bot").overlays.default self super).midymidy-factorio-webservice;
+  fvckbot                   = ((get-flake "fvckbot").overlays.default self super).fvckbot;
+  wiwikwlh                  = callPackage (import-with-nv ./wiwikwlh.nix) {};
+  transfersh                = callPackage (import-with-nv ./transfersh.nix) {};
+  rust-rfcs                 = callPackage (import-with-nv ./rust-rfcs.nix) {};
+  rescript-language-server  = callPackage (import-with-nv ./rescript-language-server.nix) {};
+  monaco-ttf                = callPackage (import-with-nv ./monaco-ttf) {};
+  libjit                    = callPackage (import-with-nv ./libjit.nix) {};
+  adaptive-cpp              = callPackage (import-with-nv ./adaptive-cpp.nix) {};
+  opencl-benchmark          = callPackage (import-with-nv ./opencl-benchmark.nix) {};
+  kakounePlugins            = lib.recurseIntoAttrs (callPackage (import-with-nv ./kakoune-plugins) { inherit super; });
+  hexcore-link              = callPackage (import-with-nv ./hexcore-link.nix) {};
+  nutstore-client           = callPackage (import-with-nv ./nutstore-client.nix) {};
+  nutstore-nautilus         = callPackage (import-with-nv ./nutstore-nautilus.nix) {};
+  uudeck                    = callPackage (import-with-nv ./uudeck.nix) {};
+  torrent-file-editor       = qt6Packages.callPackage (import-with-nv ./torrent-file-editor.nix) {};
+  obinskit                  = callPackage (import-with-nv ./obinskit.nix) {};
+  mautrix-telegram          = callPackage (import-with-nv ./mautrix-telegram.nix) {};
+  waybar                    = callPackage (import-with-nv ./waybar) { inherit super; };
+  kitty                     = callPackage (import-with-nv ./kitty) { inherit super; };
+  dunst                     = callPackage (import-with-nv ./dunst) { inherit super; };
+  fish                      = callPackage (import-with-nv ./fish.nix) { inherit super; };
+  kakoune                   = callPackage (import-with-nv ./kakoune) { inherit super; };
+  rofi                      = callPackage (import-with-nv ./rofi) { inherit super; };
+  instaepub                 = (get-flake "instaepub").packages.${self.stdenv.hostPlatform.system}.instaepub;
+  cosmobot                  = callPackage (import-with-nv ./cosmobot.nix) {};
+  cosmobot-bundle           = callPackage (import-with-nv ./cosmobot-bundle) {};
+  make-jail                 = callPackage (import-with-nv ./make-jail.nix) {};
 }

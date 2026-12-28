@@ -1,6 +1,6 @@
 { lib, buildGoModule, stdenv, olm }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.matrix-qq; in
+let nv = <nv>.matrix-qq; in
 
 buildGoModule {
   inherit (nv) pname version src;

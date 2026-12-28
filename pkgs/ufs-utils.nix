@@ -1,6 +1,6 @@
 { stdenv, glibc }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.ufs-utils; in
+let nv = <nv>.ufs-utils; in
 
 stdenv.mkDerivation {
   inherit (nv) pname version src;

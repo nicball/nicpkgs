@@ -1,6 +1,6 @@
 { stdenv, mdbook-epub }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.wayland-book; in
+let nv = <nv>.wayland-book; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;

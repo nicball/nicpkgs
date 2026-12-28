@@ -3,9 +3,8 @@
 with python312Packages;
 
 let
-  nv-sources = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system};
   pyenet = buildPythonPackage rec {
-    inherit (nv-sources.pyenet) pname version src;
+    inherit (<nv>.pyenet) pname version src;
     doCheck = false;
     buildInputs = [ enet cython_0 ];
     pyproject = true;
@@ -14,7 +13,7 @@ let
 in
 
 buildPythonPackage rec {
-  inherit (nv-sources.piqueserver) pname src;
+  inherit (<nv>.piqueserver) pname src;
   version = "0.1.0";
   dependencies = [
     jinja2 toml pillow aiohttp packaging twisted pyenet

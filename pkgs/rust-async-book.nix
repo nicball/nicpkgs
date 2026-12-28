@@ -2,7 +2,7 @@
 , mdbook-epub
 }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.rust-async-book; in
+let nv = <nv>.rust-async-book; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;

@@ -87,3 +87,23 @@ fetch.github = "ksqsf/cosmobot"
 [katip-effectful]
 src.git = "https://github.com/eldritch-cookie/katip-effectful"
 fetch.github = "eldritch-cookie/katip-effectful"
+
+[instaepub]
+src.git = "https://github.com/nicball/instaepub"
+fetch.github = "nicball/instaepub"
+
+[factorio-bot]
+src.git = "https://github.com/MidyMidy-Factorio/midymidy-factorio-webservice"
+fetch.github = "MidyMidy-Factorio/midymidy-factorio-webservice"
+
+[fvckbot]
+src.git = "https://github.com/nicball/fvckbot"
+fetch.github = "nicball/fvckbot"
+
+[nix-index-database]
+src.git = "https://github.com/nix-community/nix-index-database"
+fetch.github = "nix-community/nix-index-database"
+
+[agenix]
+src.git = "https://github.com/ryantm/agenix"
+fetch.github = "ryantm/agenix"

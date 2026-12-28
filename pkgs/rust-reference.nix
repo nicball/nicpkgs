@@ -1,6 +1,6 @@
 { stdenv, mdbook-epub }:
 
-let nv = <nicpkgs>.nv-sources.${stdenv.hostPlatform.system}.rust-reference; in
+let nv = <nv>.rust-reference; in
 
 stdenv.mkDerivation {
   inherit (nv) pname src;
