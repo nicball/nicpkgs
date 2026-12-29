@@ -1,4 +1,4 @@
-{ cosmobot, pantalaimon, dinit, nodejs, dbus, writeShellScript, writeShellScriptBin, writeText, lib, runCommand }:
+{ cosmobot, pantalaimon, dinit, nodejs, dbus, writeShellScript, writeShellScriptBin, writeText, lib, runCommand, linkFarmFromDrvs }:
 
 let
 
@@ -21,19 +21,16 @@ let
       logfile = /data/${name}.log
     '';
 
-  services-dir = runCommand "dinit-services" {} ''
-    mkdir $out
-
-    cat > $out/boot <<EOF
-    type = internal
-    depends-on = cosmobot
-    EOF
-
-    ln -s ${service-config "cosmobot" "cosmobot serve --config cosmobot.toml" [ "pantalaimon" "opencode-proxy" ]} $out/cosmobot
-    ln -s ${service-config "pantalaimon" "pantalaimon -c pantalaimon.conf" [ "dbus" ]} $out/pantalaimon
-    ln -s ${service-config "opencode-proxy" "opencode-proxy" []} $out/opencode-proxy
-    ln -s ${service-config "dbus" "${dbus}/bin/dbus-daemon --session --nofork --nopidfile --address=unix:path=/data/dbus" []} $out/dbus
-  '';
+  services-dir = linkFarmFromDrvs "dinit-services" [
+    (writeText "boot" ''
+      type = internal
+      depends-on = cosmobot
+    '')
+    (service-config "cosmobot" "cosmobot serve --config cosmobot.toml" [ "pantalaimon" "opencode-proxy" ])
+    (service-config "pantalaimon" "pantalaimon -c pantalaimon.conf" [ "dbus" ])
+    (service-config "opencode-proxy" "opencode-proxy" [])
+    (service-config "dbus" "${dbus}/bin/dbus-daemon --session --nofork --nopidfile --address=unix:path=/data/dbus" [])
+  ];
 
   opencode-proxy = writeShellScriptBin "opencode-proxy" ''
     exec ${nodejs}/bin/node ${./opencode-proxy.mjs}
@@ -41,15 +38,10 @@ let
 
 in
 
-cosmobot.overrideFHS (prev: {
-  runScript = start-dinit;
-  targetPkgs = tpkgs: with tpkgs; prev.targetPkgs tpkgs ++ [
-    (pantalaimon.overrideAttrs { meta.knownVulnerabilities = []; })
+cosmobot.override {
+  command = start-dinit;
+  extra-env-pkgs = [
+    (pantalaimon.overrideAttrs { version = "0.10.5"; meta.knownVulnerabilities = []; })
     opencode-proxy
-    # DON'T put dbus here. it writes unusable session config to /etc.
   ];
-  extraBwrapArgs = prev.extraBwrapArgs ++ [
-    "--setenv DBUS_SESSION_BUS_ADDRESS unix:path=/data/dbus"
-    "--symlink /.host-etc/dbus-1/session.conf /etc/dbus-1/session.conf"
-  ];
-})
+}

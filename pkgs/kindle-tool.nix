@@ -10,4 +10,5 @@ stdenv.mkDerivation {
     "DESTDIR="
     "PREFIX=$(out)"
   ];
+  meta.broken = true;
 }

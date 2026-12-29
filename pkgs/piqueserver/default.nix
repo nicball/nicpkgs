@@ -30,5 +30,6 @@ buildPythonPackage rec {
   build-system = [ setuptools setuptools-scm ];
   meta = {
     platforms = lib.platforms.x86;
+    broken = true;
   };
 }
