@@ -11,6 +11,6 @@
     ./network.nix
     ./brightness.nix
     # ./osx.nix
-    ({ ... }: { age.identityPaths = [ "/home/nicball/.ssh/id_ed25519" ]; })
+    ({ age.identityPaths = [ "/home/nicball/.agenix.key" ]; })
   ];
 }
