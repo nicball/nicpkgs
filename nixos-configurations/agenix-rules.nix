@@ -1,20 +1,21 @@
 let
-  me = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+HdY4yK36CaemcVluXu9/7MZ7VZ9syTnVLz3FSqUkL nicball" ];
-  nuc = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKZqZss9h6NxsmXc3kFA8UXlvaUsznvCkP0bttWdL/Ss nuc" ];
+  keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+HdY4yK36CaemcVluXu9/7MZ7VZ9syTnVLz3FSqUkL nicball"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKZqZss9h6NxsmXc3kFA8UXlvaUsznvCkP0bttWdL/Ss nuc"
+  ];
 in
 
 {
-  "desktop/clash.yaml.xz.age".publicKeys = me;
-  "common/nicball-hashed-password.age".publicKeys = me ++ nuc;
-  "common/wireless-psk.age".publicKeys = me ++ nuc;
-  "nuc/secrets/aria2-rpc-secret.age".publicKeys = me ++ nuc;
-  "nuc/secrets/clash.yaml.xz.age".publicKeys = me ++ nuc;
-  "nuc/secrets/cloudflare-ddns.age".publicKeys = me ++ nuc;
-  "nuc/secrets/cloudflared.age".publicKeys = me ++ nuc;
-  "nuc/secrets/factorio-bot.env.age".publicKeys = me ++ nuc;
-  "nuc/secrets/miniflux.env.age".publicKeys = me ++ nuc;
-  "nuc/secrets/bitmagnet.yaml.age".publicKeys = me ++ nuc;
-  "nuc/secrets/pi-web.env.age".publicKeys = me ++ nuc;
-  "nuc/secrets/frp-ssh.yaml.age".publicKeys = me ++ nuc;
-  "nuc/secrets/transfersh.env.age".publicKeys = me ++ nuc;
+  "common/nicball-hashed-password.age".publicKeys = keys;
+  "common/wireless-psk.age".publicKeys = keys;
+  "common/clash.yaml.xz.age".publicKeys = keys;
+  "nuc/secrets/aria2-rpc-secret.age".publicKeys = keys;
+  "nuc/secrets/cloudflare-ddns.age".publicKeys = keys;
+  "nuc/secrets/cloudflared.age".publicKeys = keys;
+  "nuc/secrets/factorio-bot.env.age".publicKeys = keys;
+  "nuc/secrets/miniflux.env.age".publicKeys = keys;
+  "nuc/secrets/bitmagnet.yaml.age".publicKeys = keys;
+  "nuc/secrets/pi-web.env.age".publicKeys = keys;
+  "nuc/secrets/frp-ssh.yaml.age".publicKeys = keys;
+  "nuc/secrets/transfersh.env.age".publicKeys = keys;
 }

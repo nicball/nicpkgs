@@ -3,7 +3,7 @@
 {
   networking.hostName = "nixos-desktop";
 
-  age.secrets."clash.yaml.xz".file = ./clash.yaml.xz.age;
+  age.secrets."clash.yaml.xz".file = ../common/clash.yaml.xz.age;
   nic.clash = {
     enable = true;
     config-path = config.age.secrets."clash.yaml.xz".path;
