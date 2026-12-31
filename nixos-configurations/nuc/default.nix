@@ -12,7 +12,7 @@
     ../common/network.nix
     ({
       networking.hostName = "nixos-nuc";
-      age.identityPaths = [ "/home/nicball/.agenix.key" ];
+      age.identityPaths = [ "/etc/agenix/key" ];
     })
   ];
 }

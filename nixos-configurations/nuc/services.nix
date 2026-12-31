@@ -323,7 +323,7 @@ in
     serviceConfig = {
       ExecStart = pkgs.writeShellScript "pi-web.sh" ''
         export $(xargs < $CREDENTIALS_DIRECTORY/env)
-        export PATH="${pkgs.nodejs}/bin:$PATH"
+        export PATH="${with pkgs; lib.makeBinPath [ nodejs gh ]}:$PATH"
         exec npx @agegr/pi-web@latest
       '';
       LoadCredential = "env:${config.age.secrets."pi-web.env".path}";

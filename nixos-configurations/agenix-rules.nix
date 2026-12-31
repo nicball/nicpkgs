@@ -2,17 +2,16 @@ let
   keys = [
     "age1pq1q8nk6jnkntrsjvyheprvnfgkqzay0wm346rkyjh3zfzj2j6wzcsee62nqz0z8qzmp3kwgnr25gvp88vhskgkxmre5s6fuev4yk4pfj9fdlxxrzq05j02zwcwmkmjjsgxzn7nf3vh43rhhanau6tkz6xjee3wpqcme9fndcu437cxhvh3hu4fxrtyevp5m5mqec3nq7us27wmq3d9kjflpku7vk69x9ahs085502mpw5p4u37tkcqd26s8p62t3gpz29ve5er4x4yw63j0efm52sthqv3njqhyertg2ktsjdxcshj23sgsfzft2j2w9quf5jhg9yekkh65w3lmydc5p7hhzkdsl4lx9cwran9q06h4avhhqrh8rkmy44xwk5rdkunemy5ecvmxswcpjg776pktxy6qm9h2gdtvtcl924rhed90968p5quy96mkhmr9q078uruf3ne4gz8pkq5gw7wswcghcqcpjctf7a9cty3qlkd0y2mj435wl3mh0ptf6jh0f52skj5vy2njnuv90pzngydy6zc9dl5wyevtq69jwp60etetv2jfd433j3sa8zqaf3czgkm0f8cw65fauzxcxc4edhkeaf4kgf3uf5h84utehjpmugewnmk59glwamuyzqku6c3wc0gth2hvplqad8tva3jt3dtd8uy9fmvw3ynx3h0h5r4u9nuy696j2k9h2u50duj6vymkrqpgw3eet9mr9pcsawlcqqkcnjkrq8q30qd5s4hxcj8p0zssuzxtmu3khhg4qqt0z0h7ur0kqdkl2stpactj4xst96de9rav9qspl4kyapetv5aqqtrq4jttf9p2df6jtpezy8kcxlfvu9ygtpt9u4t589mpv7azgggzzep2uyupcm8rw52c5ym5x5etvfh3hsz45w8hpvsy5tsez2zjcjlg3uyh0jn2vslqnla7u48796alw4euywusa6mwc7kjaszz9e50t338wncyv7p9989u6qu424d56ev4mkv47p7j29q8q8wanqhu2242zxne4t3zf6zhsfeyfdz26rxzvxj84584yaraftwyw5llhs2pqncdj9etgk8mxtlxjun88nvmcrzwygckcsmjspgn6m4pynytc2ycxccfq822fe98aftp2rg0swv9dy6ngj0wqgdrsnygw3ecqhu83vcg56gyxsus5qh6dz8kd5shlkcctfnapa6g6znthuskx7rd95vj5eu6h8ms4uvaqcs6py2pwjdk7agyst474kfk0ps6hlvezvets4dk39tdkkga3vzz6j3ksfw03wtvlyt67u5k0vtr6jukl0aeycddwquq75dfhv2jr35973mcrkrqayc4cshgnq3y0rrt0amprcaqf9lz65zwn68xfxxq4tl5z0p54zh7x6kgvdczs2rkqdze0yhjxqah2zvtatrg27p3wfe255pnyzjka9vhayqrmvpgft6psch55ar2q3geey8eqxsx3x92fdg9s8q6jyf8j5xxumzs7tpft5kzz59p55rlymrdr2nzqkf3tr6lwh0d2mt0k2meku8hshkwf00kzlr0p4uu3zut383e4w7wz80w2748usky9zk89gu5tkhsff4g6fhjg7qdda8myj5sleeyem27gdd37rlqf99vv0nfesmtycw3svf5w3wdypm95wprtu909p64qqg4v7tsungcqqvp3rnnystmq64677gdaufcqw5guq6c8yfz6awkkc4mrsxjq9dhj80p98xqpkqcwd6hp5eqyp53fldjnu7vp6rj9dq2qdxqf52qyrpqfwyv3ryjvpgmv5569upczcqckkmudeg2qd7e70qq32e4whg7sk3gcwtzpkqhmlxvhdw3a440daf58yv6cjznp7ulqeu8f0jrp3yrdea454yznta4fgg3u7shg2j8a726gt32y3k6lt2"
   ];
-in
-
-{
-  "common/nicball-hashed-password.age".publicKeys = keys;
-  "common/wireless-psk.age".publicKeys = keys;
-  "common/clash.yaml.xz.age".publicKeys = keys;
-  "nuc/secrets/aria2-rpc-secret.age".publicKeys = keys;
-  "nuc/secrets/cloudflare-ddns.age".publicKeys = keys;
-  "nuc/secrets/cloudflared.age".publicKeys = keys;
-  "nuc/secrets/miniflux.env.age".publicKeys = keys;
-  "nuc/secrets/pi-web.env.age".publicKeys = keys;
-  "nuc/secrets/frp-ssh.yaml.age".publicKeys = keys;
-  "nuc/secrets/transfersh.env.age".publicKeys = keys;
-}
+  make-items = xs: builtins.listToAttrs (map (x: { name = x; value = { publicKeys = keys; armor = true; }; }) xs);
+in make-items [
+  "common/nicball-hashed-password.age"
+  "common/wireless-psk.age"
+  "common/clash.yaml.xz.age"
+  "nuc/secrets/aria2-rpc-secret.age"
+  "nuc/secrets/cloudflare-ddns.age"
+  "nuc/secrets/cloudflared.age"
+  "nuc/secrets/miniflux.env.age"
+  "nuc/secrets/pi-web.env.age"
+  "nuc/secrets/frp-ssh.yaml.age"
+  "nuc/secrets/transfersh.env.age"
+]
