@@ -41,7 +41,12 @@ in
 cosmobot.override {
   command = start-dinit;
   extra-env-pkgs = [
-    (pantalaimon.overrideAttrs { version = "0.10.5"; meta.knownVulnerabilities = []; })
+    (pantalaimon.overrideAttrs {
+      version = "0.10.5";
+      __intentionallyOverridingVersion = true;
+      meta.knownVulnerabilities = [];
+    })
     opencode-proxy
   ];
+  extra-bwrap-args = [ "--bind $PWD /data" ];
 }

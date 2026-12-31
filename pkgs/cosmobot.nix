@@ -1,6 +1,6 @@
 { stdenv, lib, haskell, fetchFromGitHub, haskellPackages, writeShellScript, make-jail
 , python3, git, tree, typst, bubblewrap, util-linux
-, extra-env-pkgs ? [], command ? "cosmobot"
+, extra-env-pkgs ? [], command ? "cosmobot", extra-bwrap-args ? []
 }:
 
 let
@@ -37,5 +37,6 @@ make-jail {
     PATH="${lib.makeBinPath env-pkgs}":"$PATH"
     exec ${command}
   '';
-  jail = "$(pwd)";
+  jail = "$PWD";
+  inherit extra-bwrap-args;
 }

@@ -60,7 +60,7 @@ in
 
   networking.dhcpcd.extraConfig = ''
     interface eno1
-      inform 192.168.0.42/24
+      inform 192.168.1.42/24
   '';
 
   systemd.services.owncast = make-service {
