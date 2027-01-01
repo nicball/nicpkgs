@@ -72,7 +72,12 @@ in
     description = "owncast streaming website";
     dir = "owncast";
     after = [ "network.target" ];
-    serviceConfig.ExecStart = "${pkgs.owncast}/bin/owncast -webserverport 8082";
+    serviceConfig = {
+      ExecStart = "${pkgs.owncast}/bin/owncast -webserverport 8082";
+      PrivateDevices = false;
+      PrivateUsers = "identity";
+      SupplementaryGroups = [ "render" "video" ];
+    };
   };
 
   services.openssh = {
