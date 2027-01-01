@@ -146,6 +146,7 @@ in
     let configFile = pkgs.writeText "caddy-config" ''
       {
         skip_install_trust
+        auto_https disable_redirects
       }
       flake.run, http://flake.run, :80 {
         reverse_proxy /jsonrpc http://localhost:6800
