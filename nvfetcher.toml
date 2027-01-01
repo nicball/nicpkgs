@@ -80,6 +80,10 @@ fetch.github = "sdiehl/wiwinwlh"
 src.github = "mautrix/telegram"
 fetch.github = "mautrix/telegram"
 
+[mautrix-napcat]
+src.git = "https://git.ksqsf.moe/ksqsf/mautrix-napcat"
+fetch.git = "https://git.ksqsf.moe/ksqsf/mautrix-napcat"
+
 [cosmobot]
 src.git = "https://github.com/ksqsf/cosmobot"
 fetch.github = "ksqsf/cosmobot"

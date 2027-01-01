@@ -118,6 +118,20 @@
       sha256 = "sha256-8QY5rySBJ+FSH8uEHewFX7WqhpbzZL1+fMEduDPHu9U=";
     };
   };
+  mautrix-napcat = {
+    pname = "mautrix-napcat";
+    version = "0eee6d24f667a50d8e380c9f94c85e7e76fc4dbe";
+    src = fetchgit {
+      url = "https://git.ksqsf.moe/ksqsf/mautrix-napcat";
+      rev = "0eee6d24f667a50d8e380c9f94c85e7e76fc4dbe";
+      fetchSubmodules = false;
+      deepClone = false;
+      leaveDotGit = false;
+      sparseCheckout = [ ];
+      sha256 = "sha256-XxJq8tGKd8TcWNLPFOROJxvTlhFmnaBt3RF43j9Q2+4=";
+    };
+    date = "2027-01-01";
+  };
   mautrix-telegram = {
     pname = "mautrix-telegram";
     version = "v0.2612.0";

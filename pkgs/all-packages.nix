@@ -54,6 +54,7 @@ in
   torrent-file-editor       = qt6Packages.callPackage (import-with-nv ./torrent-file-editor.nix) {};
   obinskit                  = callPackage (import-with-nv ./obinskit.nix) {};
   mautrix-telegram          = callPackage (import-with-nv ./mautrix-telegram.nix) {};
+  mautrix-napcat            = callPackage (import-with-nv ./mautrix-napcat.nix) {};
   waybar                    = callPackage (import-with-nv ./waybar) { inherit super; };
   kitty                     = callPackage (import-with-nv ./kitty) { inherit super; };
   dunst                     = callPackage (import-with-nv ./dunst) { inherit super; };

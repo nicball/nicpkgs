@@ -193,6 +193,26 @@
         },
         "version": "0.1.11"
     },
+    "mautrix-napcat": {
+        "cargoLock": null,
+        "date": "2027-01-01",
+        "extract": null,
+        "name": "mautrix-napcat",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "rev": "0eee6d24f667a50d8e380c9f94c85e7e76fc4dbe",
+            "sha256": "sha256-XxJq8tGKd8TcWNLPFOROJxvTlhFmnaBt3RF43j9Q2+4=",
+            "sparseCheckout": [],
+            "type": "git",
+            "url": "https://git.ksqsf.moe/ksqsf/mautrix-napcat"
+        },
+        "version": "0eee6d24f667a50d8e380c9f94c85e7e76fc4dbe"
+    },
     "mautrix-telegram": {
         "cargoLock": null,
         "date": null,

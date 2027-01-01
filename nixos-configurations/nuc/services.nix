@@ -108,6 +108,15 @@ in
     requires = [ "synapse.service" ];
     serviceConfig.ExecStart = "${pkgs.mautrix-telegram}/bin/mautrix-telegram";
   };
+  systemd.services.mautrix-napcat = make-service {
+    description = "Mautrix NapCat Bridge";
+    dir = "mautrix-napcat";
+    proxy = true;
+    after = [ "synapse.service" ];
+    partOf = [ "synapse.service" ];
+    requires = [ "synapse.service" ];
+    serviceConfig.ExecStart = "${pkgs.mautrix-napcat}/bin/napcat-bridge";
+  };
   nixpkgs.config.permittedInsecurePackages = [ "olm-3.2.16" ];
 
   systemd.services.synapse = make-service {
