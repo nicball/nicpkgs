@@ -127,18 +127,48 @@ in
       {
         skip_install_trust
       }
-      flake.run:80, :80 {
+      flake.run, http://flake.run, :80 {
         reverse_proxy /jsonrpc http://localhost:6800
         file_server * browse {
           root /srv/www
           hide .*
         }
       }
-      ping.flake.run:80 {
+      m.flake.run, http://m.flake.run {
+        reverse_proxy http://localhost:8008
+      }
+      m-media.flake.run, http://m-media.flake.run {
+        reverse_proxy http://localhost:29317
+      }
+      instaepub.flake.run, http://instaepub.flake.run {
+        reverse_proxy http://localhost:8086
+      }
+      bw.flake.run, http://bw.flake.run {
+        reverse_proxy http://localhost:8000
+      }
+      owncast.flake.run, http://owncast.flake.run {
+        reverse_proxy http://localhost:8082
+      }
+      ping.flake.run, http://ping.flake.run {
         header {
           Cache-Control no-store
         }
         respond "Pong!"
+      }
+      ntfy.flake.run, http://ntfy.flake.run {
+        reverse_proxy http://localhost:8087
+      }
+      rss.flake.run, http://rss.flake.run {
+        reverse_proxy http://localhost:8088
+      }
+      pi.flake.run, http://pi.flake.run {
+        reverse_proxy http://localhost:8800
+      }
+      drop.flake.run, http://drop.flake.run {
+        reverse_proxy http://localhost:8081
+      }
+      pi-roam.flake.run, http://pi-roam.flake.run {
+        reverse_proxy http://localhost:8799
       }
     '';
     in make-service {
@@ -158,6 +188,22 @@ in
     group = "caddy";
   };
   users.groups.caddy = {};
+
+  networking.hosts = {
+    "127.0.0.1" = [
+      "flake.run"
+      "m.flake.run"
+      "m-media.flake.run"
+      "instaepub.flake.run"
+      "bw.flake.run"
+      "owncast.flake.run"
+      "ntfy.flake.run"
+      "rss.flake.run"
+      "pi.flake.run"
+      "drop.flake.run"
+      "pi-roam.flake.run"
+    ];
+  };
 
   age.secrets.cloudflare-ddns = {
     file = ./secrets/cloudflare-ddns.age;
