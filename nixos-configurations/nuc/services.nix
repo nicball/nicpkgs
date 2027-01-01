@@ -77,6 +77,7 @@ in
       PrivateDevices = false;
       PrivateUsers = "identity";
       SupplementaryGroups = [ "render" "video" ];
+      ProcSubset = "all";
     };
   };
 
