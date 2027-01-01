@@ -8,6 +8,9 @@
   networking.networkmanager.enable = true;
   users.users.nicball.extraGroups = [ "networkmanager" ];
 
+  # brightness control
+  hardware.i2c.enable = true;
+
   # nic.window-managers = {
   #   enable = true;
   #   # niri.enable = true;

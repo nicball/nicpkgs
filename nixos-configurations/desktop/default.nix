@@ -9,7 +9,6 @@
     ./amd.nix
     ./desktop.nix
     ./network.nix
-    ./brightness.nix
     # ./osx.nix
     ({ age.identityPaths = [ "/etc/agenix/key" ]; })
   ];

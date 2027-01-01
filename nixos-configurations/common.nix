@@ -15,7 +15,7 @@
   users.users.nicball = {
     isNormalUser = true;
     shell = pkgs.fish;
-    extraGroups = [ "wheel" "docker" "kvm" "networkmanager" "wireshark" "video" "input" ];
+    extraGroups = [ "wheel" "docker" "kvm" "networkmanager" "wireshark" "video" "input" "i2c" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM+HdY4yK36CaemcVluXu9/7MZ7VZ9syTnVLz3FSqUkL nicball"
     ];
