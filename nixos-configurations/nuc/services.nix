@@ -5,7 +5,9 @@ let
     LockPersonality = true;
     MemoryDenyWriteExecute = true;
     NoNewPrivileges = true;
+    PrivateBPF = true;
     PrivateDevices = true;
+    PrivateIPC = true;
     PrivateTmp = true;
     PrivateUsers = true;
     ProtectClock = true;
@@ -15,11 +17,14 @@ let
     ProtectKernelLogs = true;
     ProtectKernelModules = true;
     ProtectKernelTunables = true;
+    ProtectProc = "invisible";
+    ProcSubset = "pid";
     ProtectSystem = "strict";
     RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
     RestrictNamespaces = true;
     RestrictRealtime = true;
     RestrictSUIDSGID = true;
+    StateDirectoryMode = "0700";
     SystemCallArchitectures = "native";
     SystemCallErrorNumber = "EPERM";
     SystemCallFilter = [ "@system-service" "~@mount" ];
@@ -174,8 +179,11 @@ in
     in make-service {
       description = "Caddy HTTP Server";
       dir = "caddy";
+      dynamic-user = false;
       after = [ "network.target" ];
       serviceConfig = {
+        User = "caddy";
+        Group = "caddy";
         ExecStart = "${pkgs.caddy}/bin/caddy run --adapter caddyfile --config ${configFile}";
         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
         CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
